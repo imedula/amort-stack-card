@@ -55,6 +55,32 @@ body {
   transition: background 0.2s, transform 0.15s;
 }
 
+.share-qr-btn {
+      margin-top: 14px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      background: #fb923c;
+      color: #18181b;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .share-qr-btn:active {
+      transform: scale(0.97);
+    }
+    .share-qr-btn.shared {
+      background: #10b981;
+      color: #ffffff;
+    }
+
 .qr-trigger:hover {
   background: rgba(9, 9, 11, 0.8);
   transform: translateY(-1px);

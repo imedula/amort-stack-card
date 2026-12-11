@@ -17,6 +17,7 @@
   <meta property="og:image" content="https://imedula.github.io/amort-stack-card/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+
 </head>
 <body>
 
@@ -191,9 +192,20 @@
       <div class="modal-title">Amort Stack</div>
       <div class="modal-subtitle">დაასკანერეთ კამერით</div>
       <div class="qr-frame">
-        <img id="qrImage" src="" alt="QR Code" />
+        <img id="qrImage" src="" alt="QR Code" crossorigin="anonymous" />
       </div>
       <div class="modal-hint">სავიზიტო ბარათის გაზიარება</div>
+
+      <button class="share-qr-btn" id="shareQrBtn" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span id="shareQrText">გაზიარება</span>
+      </button>
     </div>
   </div>
 
@@ -263,6 +275,8 @@
     const openQrBtn = document.getElementById("openQrBtn");
     const closeQrBtn = document.getElementById("closeQrBtn");
     const qrImage = document.getElementById("qrImage");
+    const shareQrBtn = document.getElementById("shareQrBtn");
+    const shareQrText = document.getElementById("shareQrText");
 
     openQrBtn.addEventListener("click", () => {
       const targetUrl = window.location.href.startsWith("http")
@@ -270,6 +284,48 @@
         : serviceData.telegram;
       qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(targetUrl)}&margin=0`;
       qrModal.classList.add("active");
+    });
+
+    shareQrBtn.addEventListener("click", async () => {
+      const targetUrl = window.location.href.startsWith("http")
+        ? window.location.href
+        : serviceData.telegram;
+      const shareText = `${serviceData.name} — ${serviceData.role}\n📍 ${serviceData.address}\n📞 ${serviceData.phoneDisplay}`;
+
+      if (navigator.share) {
+        try {
+          const response = await fetch(qrImage.src);
+          const blob = await response.blob();
+          const qrFile = new File([blob], "AmortStack-QR.png", { type: "image/png" });
+
+          if (navigator.canShare && navigator.canShare({ files: [qrFile] })) {
+            await navigator.share({
+              title: serviceData.name,
+              text: shareText,
+              url: targetUrl,
+              files: [qrFile]
+            });
+            return;
+          }
+        } catch (e) {}
+
+        try {
+          await navigator.share({
+            title: serviceData.name,
+            text: shareText,
+            url: targetUrl
+          });
+        } catch (err) {}
+      } else {
+        navigator.clipboard.writeText(targetUrl).then(() => {
+          shareQrBtn.classList.add("shared");
+          shareQrText.textContent = "ბმული დაკოპირებულია!";
+          setTimeout(() => {
+            shareQrBtn.classList.remove("shared");
+            shareQrText.textContent = "გაზიარება";
+          }, 2200);
+        });
+      }
     });
 
     closeQrBtn.addEventListener("click", () => {
