@@ -1,0 +1,350 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans Georgian', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: #09090b;
+  color: #f4f4f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  position: relative;
+}
+
+/* Shapka kartochki s gradientom avtosporta */
+.card-banner {
+  height: 116px;
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 45%, #27272a 100%);
+  position: relative;
+}
+
+/* Knopka QR-koda v pravom verkhnem uglu */
+.qr-trigger {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.qr-trigger:hover {
+  background: rgba(9, 9, 11, 0.8);
+  transform: translateY(-1px);
+}
+
+/* Logotip s amortizatorom */
+.avatar-container {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: -52px auto 12px;
+}
+
+.avatar-logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid #18181b;
+  background: linear-gradient(145deg, #27272a, #121214);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.status-badge {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 16px;
+  height: 16px;
+  background-color: #10b981;
+  border: 3px solid #18181b;
+  border-radius: 50%;
+}
+
+.card-body {
+  padding: 0 24px 28px;
+}
+
+.name {
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  font-size: 0.86rem;
+  color: #fb923c;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.bio {
+  font-size: 0.88rem;
+  color: #d4d4d8;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+/* Tegi uslug */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #27272a;
+  color: #e4e4e7;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #3f3f46;
+}
+
+/* Glavnaia knopka sokhraneniia kontakta */
+.primary-btn {
+  width: 100%;
+  background: #fb923c;
+  color: #090b09;
+  border: none;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+  margin-bottom: 18px;
+}
+
+.primary-btn:hover {
+  background: #3dba0f;
+  transform: translateY(-1px);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+/* Spisok kontaktov i ssilok */
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #27272a;
+  padding: 13px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #f4f4f5;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.link-item:hover {
+  background: #2e2e33;
+  border-color: #3f3f46;
+}
+
+.link-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.icon {
+  color: #a1a1aa;
+  flex-shrink: 0;
+}
+
+.icon-orange {
+  color: #fb923c;
+}
+
+.icon-sky {
+  color: #38bdf8;
+}
+
+.icon-green {
+  color: #22c55e;
+}
+
+.icon-red {
+  color: #ef4444;
+}
+
+.copy-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #a1a1aa;
+  font-size: 0.78rem;
+}
+
+.copy-status.copied {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.arrow {
+  color: #71717a;
+  font-size: 1.05rem;
+}
+
+/* Nizhnii blok s adresom i chasami raboti */
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  border-top: 1px solid #27272a;
+  padding-top: 16px;
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #a1a1aa;
+  font-size: 0.8rem;
+}
+
+/* Modalnoe okno QR-koda */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box {
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 24px;
+  padding: 24px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  position: relative;
+  animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #27272a;
+  border: none;
+  color: #a1a1aa;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  color: #ffffff;
+  background: #3f3f46;
+}
+
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.modal-subtitle {
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  margin-bottom: 16px;
+}
+
+.qr-frame {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 16px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.qr-frame img {
+  width: 190px;
+  height: 190px;
+  display: block;
+}
+
+.modal-hint {
+  font-size: 0.78rem;
+  color: #71717a;
+}

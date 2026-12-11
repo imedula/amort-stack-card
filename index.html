@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ავტოსერვისი Amort Stack — ელექტრონული სავიზიტო ბარათი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Open Graph метатеги для превью в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imedula.github.io/amort-stack-card/" />
+  <meta property="og:title" content="ავტოსერვისი Amort Stack — რუსთავი" />
+  <meta property="og:description" content="ამორტიზატორების აღდგენა, რეგულირება და გაზის ჩატუმბვა. ფიროსმანის ქ. 33 • 11:00–18:00" />
+  <meta property="og:image" content="https://imedula.github.io/amort-stack-card/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+</head>
+<body>
+
+  <div class="card">
+    <!-- Shapka s gradientom i knopkoi QR-koda -->
+    <div class="card-banner">
+      <button class="qr-trigger" id="openQrBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>QR კოდი</span>
+      </button>
+    </div>
+
+    <!-- Logotip -->
+    <div class="avatar-container">
+      <div class="avatar-logo">
+        <img src="logo.png" alt="Amort Stack" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" >
+          <circle cx="32" cy="9" r="4.5" stroke="#fb923c" stroke-width="3"/>
+          <line x1="32" y1="13.5" x2="32" y2="22" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M21 20L43 25L21 30L43 35L21 40L43 45" stroke="#fb923c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="26" y="23" width="12" height="25" rx="3" fill="#18181b" stroke="#e4e4e7" stroke-width="3"/>
+          <line x1="32" y1="48" x2="32" y2="53" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="32" cy="56.5" r="4" stroke="#fb923c" stroke-width="3"/>
+        </img>
+      </div>
+      <span class="status-badge" id="statusBadge" title="სერვისი მუშაობს"></span>
+    </div>
+
+    <!-- ძირითადი კონტენტი -->
+    <div class="card-body">
+      <h1 class="name">ავტოსერვისი Amort Stack</h1>
+      <p class="role">ამორტიზატორების აღდგენა და რეგულირება</p>
+      <p class="bio">
+        ამორტიზატორების რემონტი, სიმკვრივის რეგულირება, გაზისა და ზეთის შეცვლა ქარხნული სტანდარტით.
+      </p>
+
+      <!-- კომპეტენცია -->
+      <div class="tags">
+        <!-- <span class="tag">Bilstein / FOX / AMG</span> -->
+        <span class="tag">აზოტის ჩატუმბვა</span>
+        <span class="tag">N2</span>
+      </div>
+
+      <!-- Knopka sokhraneniia vCard -->
+      <button class="primary-btn" id="saveContactBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <line x1="20" y1="8" x2="20" y2="14"></line>
+          <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
+        <span>კონტაქტის შენახვა</span>
+      </button>
+
+      <!-- Ssilki i bictrie deistviia -->
+      <div class="links-list">
+        <!-- Kopirovanie telefona -->
+        <div class="link-item" id="copyPhoneBtn" role="button" tabindex="0">
+          <div class="link-left">
+            <svg class="icon icon-orange" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span id="phoneText">+995 577 733 477</span>
+          </div>
+          <span class="copy-status" id="copyStatus">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Zapis cherez Telegram bot -->
+        <a href="https://t.me/amort_stack_bot" target="_blank" rel="noreferrer" class="link-item">
+          <div class="link-left">
+            <svg class="icon icon-sky" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>ონლაინ ჩაწერა (Telegram ბოტი)</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <!-- WhatsApp -->
+        <a id="whatsappLink" href="https://wa.me/995577733477?text=%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AF%E1%83%9D%E1%83%91%E1%83%90%2C%20%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A0%E1%83%A2%E1%83%98%E1%83%96%E1%83%90%E1%83%A2%E1%83%9D%E1%83%A0%E1%83%98%E1%83%A1%20%E1%83%A8%E1%83%94%E1%83%9B%E1%83%9D%E1%83%AC%E1%83%9B%E1%83%94%E1%83%91%E1%83%90%20%E1%83%9B%E1%83%98%E1%83%9C%E1%83%93%E1%83%90" target="_blank" rel="noreferrer" class="link-item">
+          <div class="link-left">
+            <svg class="icon icon-green" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>მოგვწერეთ WhatsApp-ში</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <!--instagramm-->
+        <a href="https://www.instagram.com/i_medulashvili?igsh=MTN5a2tqOXA3cG1ucw%3D%3D&utm_source=qr" target="_blank" rel="noreferrer" class="link-item">
+          <div class="link-left">
+            <svg class="icon" style="color: #ec4899;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram პროფილი</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <!-- Video rabot -->
+        <!-- YouTube -->
+        <a href="https://www.youtube.com/@AmortStack/shorts" target="_blank" rel="noreferrer" class="link-item">
+          <div class="link-left">
+            <svg class="icon icon-red" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>YouTube არხი</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@judaspriest117" target="_blank" rel="noreferrer" class="link-item">
+          <div class="link-left">
+            <svg class="icon" style="color: #f4f4f5;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+            <span>TikTok პროფილი</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <!-- Marshrut v Google Maps -->
+        <a href="https://www.google.com/maps/search/?api=1&query=Firosmani+33+Rustavi+Georgia" target="_blank" rel="noreferrer" class="link-item">
+          <div class="link-left">
+            <svg class="icon icon-orange" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <span>მარშრუტი Google Maps-ზე</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Adres i grafik raboti -->
+      <div class="footer-info">
+        <div class="footer-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>რუსთავი, ფიროსმანის ქ. 33</span>
+        </div>
+        <div class="footer-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>ორშ – შაბ: 11:00 – 18:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modalnoe okno s QR-kodom -->
+  <div class="modal-overlay" id="qrModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeQrBtn" type="button" aria-label="დახურვა">✕</button>
+      <div class="modal-title">Amort Stack</div>
+      <div class="modal-subtitle">დაასკანერეთ კამერით</div>
+      <div class="qr-frame">
+        <img id="qrImage" src="" alt="QR Code" />
+      </div>
+      <div class="modal-hint">სავიზიტო ბარათის გაზიარება</div>
+    </div>
+  </div>
+
+  <script>
+    const serviceData = {
+      name: "ავტოსერვისი Amort Stack",
+      role: "ამორტიზატორების აღდგენა და რეგულირება",
+      phoneDisplay: "+995 577 733 477",
+      phoneRaw: "+995577733477",
+      telegram: "https://t.me/amort_stack_bot",
+      address: "ფიროსმანის 33, რუსთავი, საქართველო",
+      copiedText: "დაკოპირებულია!",
+      vcardLastName: "Amort Stack",
+      vcardFirstName: "ავტოსერვისი"
+    };
+
+    // 1. Kopirovanie nomera telefona
+    const copyPhoneBtn = document.getElementById("copyPhoneBtn");
+    const copyStatus = document.getElementById("copyStatus");
+    const defaultIconHTML = copyStatus.innerHTML;
+
+    copyPhoneBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(serviceData.phoneDisplay).then(() => {
+        copyStatus.classList.add("copied");
+        copyStatus.innerHTML = `
+          <span>${serviceData.copiedText}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        `;
+        setTimeout(() => {
+          copyStatus.classList.remove("copied");
+          copyStatus.innerHTML = defaultIconHTML;
+        }, 2200);
+      });
+    });
+
+    // 2. Generatsiia i skachivanie vCard (.vcf)
+    const saveContactBtn = document.getElementById("saveContactBtn");
+    saveContactBtn.addEventListener("click", () => {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${serviceData.vcardLastName};${serviceData.vcardFirstName};;;`,
+        `FN:${serviceData.name}`,
+        `ORG:${serviceData.name}`,
+        `TITLE:${serviceData.role}`,
+        `TEL;TYPE=WORK,VOICE:${serviceData.phoneRaw}`,
+        `URL:${serviceData.telegram}`,
+        `ADR;TYPE=WORK:;;${serviceData.address}`,
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Amort_Stack.vcf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+
+    // 3. Modalnoe okno s QR-kodom
+    const qrModal = document.getElementById("qrModal");
+    const openQrBtn = document.getElementById("openQrBtn");
+    const closeQrBtn = document.getElementById("closeQrBtn");
+    const qrImage = document.getElementById("qrImage");
+
+    openQrBtn.addEventListener("click", () => {
+      const targetUrl = window.location.href.startsWith("http")
+        ? window.location.href
+        : serviceData.telegram;
+      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(targetUrl)}&margin=0`;
+      qrModal.classList.add("active");
+    });
+
+    closeQrBtn.addEventListener("click", () => {
+      qrModal.classList.remove("active");
+    });
+
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) {
+        qrModal.classList.remove("active");
+      }
+    });
+  </script>
+</body>
+</html>
